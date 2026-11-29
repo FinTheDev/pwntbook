@@ -1,4 +1,5 @@
 import pygame
+from dashboard import handle_click
 from src import config
 from src.cards import *
 from src.ui import *
@@ -7,6 +8,16 @@ def handle_events():
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             return False
+
+        if config.current_screen == "dashboard":
+            if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                handle_click(event.pos)
+
+            elif event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_ESCAPE:
+                    return False
+
+            continue
 
         if event.type == pygame.KEYDOWN:
             if config.counter.active:
@@ -34,7 +45,7 @@ def handle_events():
                     config.counter.input_text += event.unicode
 
             elif event.key == pygame.K_ESCAPE:
-                return False
+                config.current_screen = "dashboard"
 
             elif event.key == pygame.K_SPACE and event.mod & pygame.KMOD_CTRL:
                 shuffle_cards()
